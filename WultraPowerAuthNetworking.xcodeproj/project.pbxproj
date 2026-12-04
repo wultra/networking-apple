@@ -76,7 +76,6 @@
 		OBJ_18 /* WPNNetworkingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WPNNetworkingService.swift; sourceTree = "<group>"; };
 		OBJ_19 /* WPNSSLValidationStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WPNSSLValidationStrategy.swift; sourceTree = "<group>"; };
 		OBJ_28 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
-		OBJ_30 /* WultraPowerAuthNetworking.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = WultraPowerAuthNetworking.podspec; sourceTree = "<group>"; };
 		OBJ_31 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		OBJ_9 /* WultraPowerAuthNetworking.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WultraPowerAuthNetworking.h; sourceTree = "<group>"; };
 		"WultraPowerAuthNetworking::WultraPowerAuthNetworking::Product" /* WultraPowerAuthNetworking.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = WultraPowerAuthNetworking.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -130,7 +129,6 @@
 				DC7A27532D9D83EF00E9AE31 /* WultraPowerAuthNetworkingTests */,
 				OBJ_22 /* Products */,
 				OBJ_28 /* LICENSE */,
-				OBJ_30 /* WultraPowerAuthNetworking.podspec */,
 				OBJ_31 /* README.md */,
 				DCA574602FA530DF00CB2889 /* Frameworks */,
 			);
