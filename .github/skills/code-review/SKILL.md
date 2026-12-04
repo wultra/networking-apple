@@ -11,9 +11,9 @@ operations.
 
 Review only the available pull request diff, using available PR metadata for the
 repository, target branch, and head branch. This repository is
-**WultraPowerAuthNetworking**, an iOS 15+/tvOS 15+ Swift 5 library. It ships both
-`Package.swift` product `WultraPowerAuthNetworking` and
-`WultraPowerAuthNetworking.podspec`. Sources deliberately live at
+**WultraPowerAuthNetworking**, an iOS 15+/tvOS 15+ Swift 5 library. It ships the
+`Package.swift` product `WultraPowerAuthNetworking` (SPM only; CocoaPods was
+removed). Sources deliberately live at
 `Sources/WultraPowerauthNetworking` (lowercase `a`); do not suggest changing
 that historical path's case in isolation.
 
@@ -78,12 +78,11 @@ underlying `Operation`.
 ## Versions, documentation, and review evidence
 
 For a release PR, `.prepare-release.json` requires matching version work in
-`WultraPowerAuthNetworking.podspec`,
 `Sources/WultraPowerauthNetworking/WPNConstants.swift`, the compatibility
 requirements in `docs/SDK-Integration.md`, and the `## version` section in
 `docs/Changelog.md`. For a release merged back to
-`develop`, every declared development version must be `0.0.1-dev`, including the
-podspec and `WPNConstants.sdkVersionName`, while the Info.plist
+`develop`, every declared development version must be `0.0.1-dev`, including
+`WPNConstants.sdkVersionName`, while the Info.plist
 `CFBundleShortVersionString` must remain the numeric `0.0.1`; flag a different
 declared version.
 Do not require release metadata for ordinary feature PRs.

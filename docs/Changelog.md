@@ -2,7 +2,7 @@
 
 ## TBA
 
--
+- **Breaking:** Removed CocoaPods distribution. Please migrate to Swift Package Manager.
 
 ## 3.0.0
 

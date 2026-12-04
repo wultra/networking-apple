@@ -41,17 +41,7 @@ let package = Package(
 
 ## CocoaPods
 
-> [!NOTE]
-> CocoaPods is [moving to maintenance mode only](https://blog.cocoapods.org/CocoaPods-Support-Plans/). We recommend using Swift Package Manager instead.
-
-Add the following dependency to your Podfile:
-
-```rb
-# CocoaPods integration currently targets iOS.
-platform :ios, '15.0'
-
-pod 'WultraPowerAuthNetworking'
-```
+CocoaPods integration is no longer available due to the fact that the project is in maintenance mode. Please migrate to Swift Package Manager.
 
 ## Xcode Compatibility
 
