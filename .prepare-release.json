@@ -3,7 +3,8 @@
   "_info": "It defines files that contains version number that should be updated during the release preparation.",
   "library": {
     "name": "networking-apple",
-    "type": "ios-oss"
+    "type": "ios-oss",
+    "versionFile": "Sources/WultraPowerauthNetworking/WPNConstants.swift"
   },
   "scriptVersion": 2,
   "devVersion": "0.0.1-dev",
