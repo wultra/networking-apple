@@ -230,7 +230,7 @@ public class WPNNetworkingService {
         
         // Setup default headers
         request.addHeader(key: "Accept-Language", value: acceptLanguage)
-        if let userAgent = config.userAgent.getValue() {
+        if let userAgent = config.userAgentProvider.getUserAgent() {
             request.addHeader(key: "User-Agent", value: userAgent)
         }
         

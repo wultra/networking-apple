@@ -106,7 +106,51 @@ final class WPNNetworkingServiceTests {
         }
     }
 
+    @Test("Service applies User-Agent from custom provider and omits header when provider returns nil", arguments: ["CustomApp/3.0", nil])
+    func serviceAppliesUserAgentFromProvider(expectedUserAgent: String?) async throws {
+        let interceptor = CaptureHeaderInterceptor()
+        let config = WPNConfig(
+            baseUrl: try TestUtils.createURL(string: "https://fake.url/"),
+            userAgentProvider: StaticUserAgentProvider(expectedUserAgent),
+            requestInterceptors: [interceptor]
+        )
+        let service = try TestUtils.createDummyService(config: config)
+        var operation: Operation?
+        defer { operation?.cancel() }
+
+        let capturedUserAgent: String? = await withCheckedContinuation { continuation in
+            interceptor.onRequest = { request in
+                continuation.resume(returning: request.value(forHTTPHeaderField: "User-Agent"))
+            }
+            operation = service.post(data: .init(), to: TestUtils.FakeEndpoint.endpoint) { _, _ in }
+        }
+
+        #expect(capturedUserAgent == expectedUserAgent)
+    }
+
     // MARK: - Helpers
+
+    private struct StaticUserAgentProvider: WPNUserAgentProvider {
+        private let value: String?
+
+        init(_ value: String?) {
+            self.value = value
+        }
+
+        func getUserAgent() -> String? {
+            value
+        }
+    }
+
+    private final class CaptureHeaderInterceptor: WPNInterceptor {
+        var onRequest: ((NSMutableURLRequest) -> Void)?
+
+        func processRequest(_ request: NSMutableURLRequest) {
+            let handler = onRequest
+            onRequest = nil
+            handler?(request)
+        }
+    }
 
     private static func makeRedirect() throws -> (response: HTTPURLResponse, request: URLRequest) {
         let source = try #require(URL(string: "https://service.example/start"))

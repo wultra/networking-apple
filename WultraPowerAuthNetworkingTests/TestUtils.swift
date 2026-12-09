@@ -32,7 +32,7 @@ class TestUtils {
         static let endpoint: EndpointType = .init(endpointURLPath: "/fake/path")
     }
     
-    static func createDummyService(url: String = "https://fake.url/") throws -> WPNNetworkingService {
+    static func createDummyService(url: String = "https://fake.url/", config: WPNConfig? = nil) throws -> WPNNetworkingService {
         WPNLogger.verboseLevel = .debug
         let pa = try PowerAuthSDK(
             configuration: .init(
@@ -41,11 +41,10 @@ class TestUtils {
                 configuration: .dummySDKConfig
             )
         )
+        let resolvedConfig = try config ?? WPNConfig(baseUrl: createURL(string: url))
         return WPNNetworkingService(
             powerAuth: pa,
-            config: .init(
-                baseUrl: try createURL(string: url)
-            ),
+            config: resolvedConfig,
             serviceName: "dummy"
         )
     }
