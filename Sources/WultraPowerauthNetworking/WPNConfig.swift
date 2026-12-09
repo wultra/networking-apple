@@ -38,11 +38,14 @@ public struct WPNConfig {
 
     /// Deprecated `User-Agent` configuration property.
     ///
-    /// - Warning: This property is deprecated and always returns `.libraryDefault`, regardless of
-    ///   how `WPNConfig` was initialized. Use ``userAgentProvider`` instead.
-    ///   This property will be removed in an upcoming major release.
-    @available(*, deprecated, message: "Use userAgentProvider instead. Always returns .libraryDefault and will be removed in an upcoming major release.")
-    public var userAgent: WPNUserAgent { .libraryDefault }
+    /// - Warning: This property is deprecated and will be removed in an upcoming major release.
+    ///   Use ``userAgentProvider`` instead. When initialized via the deprecated `userAgent`
+    ///   initializer, this property returns the provided `WPNUserAgent`; otherwise it returns
+    ///   `.libraryDefault`.
+    @available(*, deprecated, message: "Use userAgentProvider instead. Will be removed in an upcoming major release.")
+    public var userAgent: WPNUserAgent {
+        (userAgentProvider as? WPNLegacyUserAgentProvider)?.userAgent ?? .libraryDefault
+    }
 
     /// Interceptors applied, in declaration order, to the final mutable request before it is sent
     /// via `URLSession`. Default value is an empty array. See `WPNInterceptor` for details.

@@ -86,7 +86,7 @@ public enum WPNUserAgent {
 @available(*, deprecated)
 internal struct WPNLegacyUserAgentProvider: WPNUserAgentProvider {
 
-    private let userAgent: WPNUserAgent
+    let userAgent: WPNUserAgent
 
     init(_ userAgent: WPNUserAgent) {
         self.userAgent = userAgent

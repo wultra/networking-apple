@@ -104,21 +104,31 @@ final class WPNConfigTests {
         #expect(nilConfig.userAgentProvider.getUserAgent() == nil)
     }
 
-    @Test("Deprecated userAgent initializer preserves behavior via provider and userAgent property always returns libraryDefault")
+    @Test("Deprecated userAgent initializer preserves behavior via provider and round-trips through userAgent property")
     @available(*, deprecated)
     func deprecatedUserAgentInitializerPreservesBehavior() throws {
         let customConfig = WPNConfig(baseUrl: URL(string: "https://example.com/api")!, userAgent: .custom("Legacy/1.0"))
         let systemConfig = WPNConfig(baseUrl: URL(string: "https://example.com/api")!, userAgent: .systemDefault)
         let defaultConfig = WPNConfig(baseUrl: URL(string: "https://example.com/api")!, userAgent: .libraryDefault)
+        let providerConfig = WPNConfig(
+            baseUrl: URL(string: "https://example.com/api")!,
+            userAgentProvider: StaticUserAgentProvider("Provider/1.0")
+        )
 
         #expect(customConfig.userAgentProvider.getUserAgent() == "Legacy/1.0")
         #expect(systemConfig.userAgentProvider.getUserAgent() == nil)
         let defaultValue = try #require(defaultConfig.userAgentProvider.getUserAgent())
         #expect(defaultValue.hasPrefix("PowerAuthNetworking/\(WPNConstants.sdkVersionName) ("))
 
-        // Deprecated property always returns .libraryDefault regardless of initializer input
-        if case .libraryDefault = customConfig.userAgent {} else { Issue.record("Expected .libraryDefault") }
-        if case .libraryDefault = systemConfig.userAgent {} else { Issue.record("Expected .libraryDefault") }
+        // Deprecated property preserves legacy WPNUserAgent values and falls back to .libraryDefault for provider-based configs
+        if case .custom(let value) = customConfig.userAgent {
+            #expect(value == "Legacy/1.0")
+        } else {
+            Issue.record("Expected .custom(\"Legacy/1.0\")")
+        }
+        if case .systemDefault = systemConfig.userAgent {} else { Issue.record("Expected .systemDefault") }
+        if case .libraryDefault = defaultConfig.userAgent {} else { Issue.record("Expected .libraryDefault") }
+        if case .libraryDefault = providerConfig.userAgent {} else { Issue.record("Expected .libraryDefault") }
     }
 
     // MARK: - Helpers
