@@ -3,7 +3,7 @@
 <!-- begin remove -->
 <p align="center"><img src="docs/intro.jpg" alt="PowerAuth Networking SDK for Apple platforms" width="100%" /></p>
 
-[![build](https://github.com/wultra/networking-apple/actions/workflows/build.yml/badge.svg)](https://github.com/wultra/networking-apple/actions/workflows/build.yml) [![tests](https://github.com/wultra/networking-apple/actions/workflows/tests.yml/badge.svg)](https://github.com/wultra/networking-apple/actions/workflows/tests.yml) ![spm](https://img.shields.io/github/v/release/wultra/networking-apple?color=F05138&label=SPM) [![pod](https://img.shields.io/cocoapods/v/WultraPowerAuthNetworking)](https://cocoapods.org/pods/WultraPowerAuthNetworking) ![date](https://img.shields.io/github/release-date/wultra/networking-apple) [![license](https://img.shields.io/github/license/wultra/networking-apple)](LICENSE)
+[![build](https://github.com/wultra/networking-apple/actions/workflows/build.yml/badge.svg)](https://github.com/wultra/networking-apple/actions/workflows/build.yml) [![tests](https://github.com/wultra/networking-apple/actions/workflows/tests.yml/badge.svg)](https://github.com/wultra/networking-apple/actions/workflows/tests.yml) ![spm](https://img.shields.io/github/v/release/wultra/networking-apple?color=F05138&label=SPM) ![date](https://img.shields.io/github/release-date/wultra/networking-apple) [![license](https://img.shields.io/github/license/wultra/networking-apple)](LICENSE)
 <!-- end -->
 
 ## Introduction
