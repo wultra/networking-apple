@@ -42,4 +42,15 @@ final class WPNUserAgentTests {
         #expect(value.contains(UIDevice.deviceModel))
         #expect(value.contains(Bundle.main.identifier ?? "??"))
     }
+
+    @Test("Public getDefaultUserAgent returns non-empty library default format")
+    func getDefaultUserAgentReturnsLibraryDefaultFormat() {
+        let value = WPNUserAgent.getDefaultUserAgent()
+
+        #expect(value.hasPrefix("PowerAuthNetworking/\(WPNConstants.sdkVersionName) ("))
+        #expect(value.contains("Apple;"))
+        #expect(value.contains(UIDevice.current.systemName))
+        #expect(value.contains(UIDevice.deviceModel))
+        #expect(value.contains(Bundle.main.identifier ?? "??"))
+    }
 }

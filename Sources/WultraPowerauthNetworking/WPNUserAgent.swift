@@ -27,6 +27,25 @@ public enum WPNUserAgent {
     /// Custom user header.
     case custom(_ value: String)
     
+    /// Returns the library-generated default `User-Agent` header value.
+    ///
+    /// The value can look like: `PowerAuthNetworking/1.2.0 (en; wifi) com.yourcompany.yourappid/1.0.0 (Apple; iOS/16.0; iPhone12,3)`
+    public static func getDefaultUserAgent() -> String {
+        let connectionMonitor = WPNConnectionMonitor()
+        let product = "PowerAuthNetworking"
+        let sdkVer  = WPNConstants.sdkVersionName
+        let appVer  = Bundle.main.versionString ?? ""
+        let appId   = Bundle.main.identifier ?? "??"
+        let lang    = Locale.preferredLanguages.first ?? "??"
+        let maker   = "Apple" // i'll eat my shoes if this changes
+        let os      = UIDevice.current.systemName
+        let osVer   = UIDevice.current.systemVersion
+        let model   = UIDevice.deviceModel
+        let ntwrk   = connectionMonitor.status.rawValue
+        
+        return "\(product)/\(sdkVer) (\(lang); \(ntwrk)) \(appId)/\(appVer) (\(maker); \(os)/\(osVer); \(model))"
+    }
+    
     func getValue() -> String? {
         switch self {
         case .systemDefault:
@@ -34,19 +53,7 @@ public enum WPNUserAgent {
         case .custom(let value):
             return value
         case .libraryDefault:
-            let connectionMonitor = WPNConnectionMonitor()
-            let product = "PowerAuthNetworking"
-            let sdkVer  = WPNConstants.sdkVersionName
-            let appVer  = Bundle.main.versionString ?? ""
-            let appId   = Bundle.main.identifier ?? "??"
-            let lang    = Locale.preferredLanguages.first ?? "??"
-            let maker   = "Apple" // i'll eat my shoes if this changes
-            let os      = UIDevice.current.systemName
-            let osVer   = UIDevice.current.systemVersion
-            let model   = UIDevice.deviceModel
-            let ntwrk   = connectionMonitor.status.rawValue
-            
-            return "\(product)/\(sdkVer) (\(lang); \(ntwrk)) \(appId)/\(appVer) (\(maker); \(os)/\(osVer); \(model))"
+            return Self.getDefaultUserAgent()
         }
     }
 }
