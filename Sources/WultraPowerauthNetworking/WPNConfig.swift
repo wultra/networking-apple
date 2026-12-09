@@ -31,10 +31,18 @@ public struct WPNConfig {
     /// Default value is 20.
     public let timeoutIntervalForRequest: TimeInterval
     
-    /// Property that specifies the content of the User-Agent request header.
+    /// Provider that supplies the content of the User-Agent request header.
     ///
-    /// Note that this value can be override in each request by setting the User-Agent header.
-    public let userAgent: WPNUserAgent
+    /// Note that this value can be overridden in each request by setting the User-Agent header.
+    public let userAgentProvider: WPNUserAgentProvider
+
+    /// Deprecated `User-Agent` configuration property.
+    ///
+    /// - Warning: This property is deprecated and always returns `.libraryDefault`, regardless of
+    ///   how `WPNConfig` was initialized. Use ``userAgentProvider`` instead.
+    ///   This property will be removed in an upcoming major release.
+    @available(*, deprecated, message: "Use userAgentProvider instead. Always returns .libraryDefault and will be removed in an upcoming major release.")
+    public var userAgent: WPNUserAgent { .libraryDefault }
 
     /// Interceptors applied, in declaration order, to the final mutable request before it is sent
     /// via `URLSession`. Default value is an empty array. See `WPNInterceptor` for details.
@@ -58,9 +66,9 @@ public struct WPNConfig {
     ///   - timeoutIntervalForRequest: The timeout interval to use when waiting for backend data.
     ///                                Value can be overridden for each `post` call in `WPNNetworkingService`.
     ///                                Default value is 20.
-    ///   - userAgent: Default User-Agent request header.
-    ///                Value can be override in each `post` call in the `WPNNetworkingService`  by setting the User-Agent header.
-    ///                Default value is `.libraryDefault`
+    ///   - userAgentProvider: Provider for the default User-Agent request header.
+    ///                        Value can be overridden in each `post` call in the `WPNNetworkingService` by setting the User-Agent header.
+    ///                        When `nil`, ``WPNDefaultUserAgentProvider`` is used. Default value is `nil`.
     ///   - requestInterceptors: Interceptors applied, in declaration order, before the request is sent.
     ///                          Default value is an empty array.
     ///   - followRedirects: Whether to opt in to standard `URLSession` redirects. Defaults to `false`.
@@ -68,14 +76,14 @@ public struct WPNConfig {
         baseUrl: URL,
         sslValidation: WPNSSLValidationStrategy = .default,
         timeoutIntervalForRequest: TimeInterval = 20,
-        userAgent: WPNUserAgent = .libraryDefault,
+        userAgentProvider: WPNUserAgentProvider? = nil,
         requestInterceptors: [WPNInterceptor] = [],
         followRedirects: Bool = false
     ) {
         self.baseUrl = baseUrl
         self.sslValidation = sslValidation
         self.timeoutIntervalForRequest = timeoutIntervalForRequest
-        self.userAgent = userAgent
+        self.userAgentProvider = userAgentProvider ?? WPNDefaultUserAgentProvider()
         self.requestInterceptors = requestInterceptors
         self.followRedirects = followRedirects
     }
@@ -93,5 +101,45 @@ public struct WPNConfig {
         url.appendPathComponent(relativePath)
         
         return url
+    }
+}
+
+// MARK: - Deprecated
+
+public extension WPNConfig {
+
+    /// Create instance of the config with a legacy `WPNUserAgent` value.
+    ///
+    /// - Warning: Deprecated. Use `init(baseUrl:sslValidation:timeoutIntervalForRequest:userAgentProvider:requestInterceptors:followRedirects:)` instead.
+    ///   This initializer will be removed in an upcoming major release.
+    /// - Parameters:
+    ///   - baseUrl: Base URL for service requests.
+    ///   - sslValidation: SSL validation strategy for the request.
+    ///                    Default value is `.default`
+    ///   - timeoutIntervalForRequest: The timeout interval to use when waiting for backend data.
+    ///                                Value can be overridden for each `post` call in `WPNNetworkingService`.
+    ///                                Default value is 20.
+    ///   - userAgent: Default User-Agent request header.
+    ///                Value can be overridden in each `post` call in the `WPNNetworkingService` by setting the User-Agent header.
+    ///   - requestInterceptors: Interceptors applied, in declaration order, before the request is sent.
+    ///                          Default value is an empty array.
+    ///   - followRedirects: Whether to opt in to standard `URLSession` redirects. Defaults to `false`.
+    @available(*, deprecated, message: "Use init(baseUrl:sslValidation:timeoutIntervalForRequest:userAgentProvider:requestInterceptors:followRedirects:) instead. Will be removed in an upcoming major release.")
+    init(
+        baseUrl: URL,
+        sslValidation: WPNSSLValidationStrategy = .default,
+        timeoutIntervalForRequest: TimeInterval = 20,
+        userAgent: WPNUserAgent,
+        requestInterceptors: [WPNInterceptor] = [],
+        followRedirects: Bool = false
+    ) {
+        self.init(
+            baseUrl: baseUrl,
+            sslValidation: sslValidation,
+            timeoutIntervalForRequest: timeoutIntervalForRequest,
+            userAgentProvider: WPNLegacyUserAgentProvider(userAgent),
+            requestInterceptors: requestInterceptors,
+            followRedirects: followRedirects
+        )
     }
 }

@@ -20,7 +20,7 @@ let networking = WPNNetworkingService(
         baseUrl: "https://sandbox.company.com/my-service", // URL to my PowerAuth based service
         sslValidation: .default, // use default SSL error handling
         timeoutIntervalForRequest: 10, // give 10 seconds for the server to respond
-        userAgent: .libraryDefault, // use library default HTTP User-Agent header
+        userAgentProvider: nil, // use library default HTTP User-Agent header (or provide a custom WPNUserAgentProvider)
         requestInterceptors: [] // interceptors for the final request
 
     ),

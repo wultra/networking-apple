@@ -3,6 +3,7 @@
 ## TBA
 
 - **Breaking:** Removed CocoaPods distribution. Please migrate to Swift Package Manager.
+- Added `WPNUserAgentProvider` protocol, `WPNDefaultUserAgentProvider` (including `WPNDefaultUserAgentProvider.getDefaultUserAgent()`), and `WPNConfig.userAgentProvider` for supplying custom `User-Agent` headers. Deprecated `WPNUserAgent`, `WPNConfig.userAgent` (which now always returns `.libraryDefault`), and the `WPNConfig` initializer accepting `WPNUserAgent`.
 
 ## 3.0.0
 

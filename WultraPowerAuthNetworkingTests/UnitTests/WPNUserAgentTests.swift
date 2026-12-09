@@ -22,32 +22,47 @@ import UIKit
 @Suite("User agent")
 final class WPNUserAgentTests {
 
-    @Test("System default uses system-provided header")
-    func systemDefaultUsesSystemHeader() {
-        #expect(WPNUserAgent.systemDefault.getValue() == nil)
-    }
+    @Test("Default provider static getDefaultUserAgent returns library default format")
+    func defaultProviderStaticReturnsLibraryDefaultFormat() {
+        let value = WPNDefaultUserAgentProvider.getDefaultUserAgent()
 
-    @Test("Custom user agent returns custom value")
-    func customUserAgentReturnsCustomValue() {
-        #expect(WPNUserAgent.custom("Custom/1.0").getValue() == "Custom/1.0")
-    }
-
-    @Test("Library default includes stable SDK and device fragments")
-    func libraryDefaultIncludesStableFragments() throws {
-        let value = try #require(WPNUserAgent.libraryDefault.getValue())
-
-        #expect(value.hasPrefix("PowerAuthNetworking/\(WPNConstants.sdkVersionName)"))
+        #expect(value.hasPrefix("PowerAuthNetworking/\(WPNConstants.sdkVersionName) ("))
         #expect(value.contains("Apple;"))
         #expect(value.contains(UIDevice.current.systemName))
         #expect(value.contains(UIDevice.deviceModel))
         #expect(value.contains(Bundle.main.identifier ?? "??"))
     }
 
-    @Test("Public getDefaultUserAgent returns non-empty library default format")
-    func getDefaultUserAgentReturnsLibraryDefaultFormat() {
-        let value = WPNUserAgent.getDefaultUserAgent()
+    @Test("Default provider instance returns library default format")
+    func defaultProviderInstanceReturnsLibraryDefaultFormat() throws {
+        let provider = WPNDefaultUserAgentProvider()
+        let value = try #require(provider.getUserAgent())
 
         #expect(value.hasPrefix("PowerAuthNetworking/\(WPNConstants.sdkVersionName) ("))
+        #expect(value.contains("Apple;"))
+        #expect(value.contains(UIDevice.current.systemName))
+        #expect(value.contains(UIDevice.deviceModel))
+        #expect(value.contains(Bundle.main.identifier ?? "??"))
+    }
+
+    @Test("Legacy system default uses system-provided header")
+    @available(*, deprecated)
+    func systemDefaultUsesSystemHeader() {
+        #expect(WPNUserAgent.systemDefault.getValue() == nil)
+    }
+
+    @Test("Legacy custom user agent returns custom value")
+    @available(*, deprecated)
+    func customUserAgentReturnsCustomValue() {
+        #expect(WPNUserAgent.custom("Custom/1.0").getValue() == "Custom/1.0")
+    }
+
+    @Test("Legacy library default includes stable SDK and device fragments")
+    @available(*, deprecated)
+    func libraryDefaultIncludesStableFragments() throws {
+        let value = try #require(WPNUserAgent.libraryDefault.getValue())
+
+        #expect(value.hasPrefix("PowerAuthNetworking/\(WPNConstants.sdkVersionName)"))
         #expect(value.contains("Apple;"))
         #expect(value.contains(UIDevice.current.systemName))
         #expect(value.contains(UIDevice.deviceModel))
